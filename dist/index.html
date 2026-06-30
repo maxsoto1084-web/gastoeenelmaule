@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuánto gasta el gobierno en arriendos en el Maule? — Proyecto Crónica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Paleta base — tomada de la fotografía nocturna del skyline (azules) */
+    --bg:#0c1033;
+    --bg-deep:#080a22;
+    --surface:#141a45;
+    --surface-2:#1b2354;
+    --line:#2b3468;
+    --text:#eef0f6;
+    --text-dim:#9aa3c2;
+
+    /* Paleta de marca solicitada */
+    --teal:#348791;
+    --gray:#6b6b6d;
+    --blue:#4e89d9;
+    --navy:#0c1033;
+    --terracotta:#d25a49;
+    --gold:#e0bb74;
+    --coral:#ea785e;
+    --purple:#926b97;
+    --mauve:#b791b6;
+
+    --money:var(--terracotta);
+    --money-soft:var(--coral);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Helvetica Neue', Helvetica, Arial, sans-serif;
+    line-height:1.65;
+    font-size:17px;
+  }
+  ::selection{ background:var(--terracotta); color:var(--bg-deep); }
+
+  .blueprint{
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.16;
+    position:absolute; inset:0; pointer-events:none;
+  }
+
+  h1,h2,h3,.display{ font-family:'Montserrat', Arial, sans-serif; font-weight:800; letter-spacing:-0.01em; text-transform:none; }
+  .mono{ font-family:'Montserrat', Arial, sans-serif; font-weight:700; }
+
+  a{ color:var(--gold); }
+  a:hover{ color:var(--coral); }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:0 28px; position:relative; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(8,10,34,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:1040px;}
+  .brand{ font-family:'Montserrat',sans-serif; font-weight:800; font-size:15px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text);}
+  .brand span{ color:var(--terracotta);}
+  .navlinks{ display:flex; gap:22px; list-style:none; font-family:'Helvetica Neue',Arial,sans-serif; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; font-weight:700;}
+  .navlinks a{ color:var(--text-dim); text-decoration:none; }
+  .navlinks a:hover{ color:var(--gold); }
+  @media(max-width:700px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    padding:110px 0 70px;
+    background:
+      linear-gradient(180deg, rgba(8,10,34,0.55) 0%, rgba(8,10,34,0.86) 55%, var(--bg-deep) 100%),
+      url('skyline-talca.jpeg');
+    background-size:cover;
+    background-position:center top;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--teal); margin-bottom:22px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--teal); display:inline-block;}
+  h1.title{
+    font-size:clamp(2.2rem, 5.4vw, 3.6rem);
+    line-height:1.1;
+    max-width:760px;
+    color:var(--text);
+  }
+  h1.title em{ font-style:normal; color:var(--terracotta); }
+  .subdek{
+    margin-top:24px; max-width:600px; color:var(--text-dim); font-size:1.05rem; font-family:'Helvetica Neue',Arial,sans-serif;
+  }
+  .byline{
+    margin-top:38px; display:flex; gap:28px; flex-wrap:wrap; font-family:'Montserrat',sans-serif; font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.04em; font-weight:700;
+  }
+  .byline strong{ color:var(--text); display:block; font-size:13px; text-transform:none; font-family:'Helvetica Neue',Arial,sans-serif; font-weight:400; margin-top:3px;}
+
+  .hero-figure{
+    margin-top:54px; border:1px solid var(--line); background:rgba(20,26,69,0.85);
+    backdrop-filter:blur(4px);
+    padding:30px 34px; display:flex; gap:36px; flex-wrap:wrap;
+  }
+  .hero-stat .num{ font-family:'Montserrat',sans-serif; font-size:1.9rem; color:var(--terracotta); font-weight:800; }
+  .hero-stat .lbl{ font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px; font-family:'Montserrat',sans-serif; font-weight:700;}
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section{ padding:78px 0; border-bottom:1px solid var(--line); position:relative;}
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom:38px; }
+  .sec-num{ font-family:'Montserrat',sans-serif; font-weight:700; color:var(--teal); font-size:13px; border:1px solid var(--line); padding:4px 9px; border-radius:2px;}
+  .sec-head h2{ font-size:1.9rem; color:var(--text); }
+  p{ margin-bottom:18px; color:var(--text); }
+  p.lede{ font-size:1.18rem; color:var(--text); }
+  .col-2{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media(max-width:760px){ .col-2{ grid-template-columns:1fr; } }
+
+  blockquote{
+    border-left:3px solid var(--terracotta); padding:4px 0 4px 24px; margin:32px 0;
+    font-family:'Montserrat',sans-serif; font-weight:600; font-style:normal; font-size:1.2rem; color:var(--coral);
+  }
+
+  .cronica p:first-of-type::first-letter{
+    font-family:'Montserrat',sans-serif; font-size:3.6rem; float:left; line-height:0.8; padding-right:10px; padding-top:6px;
+    color:var(--terracotta); font-weight:800;
+  }
+
+  /* ---------- METHOD CARDS ---------- */
+  .method-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:10px;}
+  @media(max-width:760px){ .method-grid{ grid-template-columns:1fr; } }
+  .mcard{ background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--teal); padding:26px 24px; }
+  .mcard:nth-child(2){ border-top-color:var(--purple); }
+  .mcard:nth-child(3){ border-top-color:var(--gold); }
+  .mcard:nth-child(4){ border-top-color:var(--coral); }
+  .mcard .tag{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal); margin-bottom:10px; display:block;}
+  .mcard h3{ font-size:1.1rem; margin-bottom:10px; color:var(--text); font-weight:700;}
+  .mcard p{ font-size:0.95rem; color:var(--text-dim); margin-bottom:0;}
+
+  .data-link-box{
+    margin-top:28px; border:1px dashed var(--terracotta); background:rgba(210,90,73,0.08); padding:22px 24px;
+  }
+  .data-link-box .tag{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; text-transform:uppercase; color:var(--terracotta); letter-spacing:0.08em;}
+  .data-link-box a.btn{
+    display:inline-block; margin-top:12px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px;
+    background:var(--terracotta); color:var(--bg-deep); padding:9px 16px; text-decoration:none;
+  }
+  .data-link-box a.btn:hover{ background:var(--coral); }
+
+  /* sources list */
+  .sources{ list-style:none; }
+  .sources li{
+    border-top:1px solid var(--line); padding:14px 0; display:flex; gap:18px; align-items:baseline; flex-wrap:wrap;
+  }
+  .sources li:last-child{ border-bottom:1px solid var(--line);}
+  .sources .src-name{ font-family:'Montserrat',sans-serif; font-weight:700; min-width:170px; color:var(--text);}
+  .sources .src-note{ color:var(--text-dim); font-size:0.93rem; flex:1; min-width:200px;}
+  .sources .src-link{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; }
+
+  /* ---------- CHART ---------- */
+  .chart-wrap{ background:var(--surface); border:1px solid var(--line); padding:34px 30px 24px; margin-top:8px;}
+  .chart-title{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; text-transform:uppercase; color:var(--text-dim); letter-spacing:0.06em; margin-bottom:4px;}
+  .chart-title strong{ color:var(--text); font-family:'Montserrat',sans-serif; font-weight:800; font-size:16px; text-transform:none; letter-spacing:0; display:block; margin-bottom:8px;}
+  .bar-row{ display:grid; grid-template-columns:120px 1fr 130px; align-items:center; gap:12px; padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .bar-row .name{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:11.5px; color:var(--text-dim); text-align:right;}
+  .bar-row .track{ background:var(--surface-2); height:14px; position:relative; }
+  .bar-row .fill{ height:100%; background:linear-gradient(90deg, var(--teal), var(--blue), var(--terracotta)); }
+  .bar-row .val{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; color:var(--gold); }
+  .chart-foot{ margin-top:18px; font-size:12px; color:var(--text-dim); font-family:'Helvetica Neue',Arial,sans-serif;}
+
+  /* ---------- INFOGRAFIA ---------- */
+  .infografia-frame{ border:1px solid var(--line); background:var(--bg-deep); padding:10px; }
+  .infografia-frame img{ width:100%; display:block; }
+  figcaption{ font-family:'Helvetica Neue',Arial,sans-serif; font-size:12px; color:var(--text-dim); margin-top:12px; }
+
+  /* ---------- CAROUSEL ---------- */
+  .carousel-intro{ margin-bottom:24px; }
+  .carousel-track{
+    display:flex; gap:18px; overflow-x:auto; padding-bottom:18px; scroll-snap-type:x mandatory;
+  }
+  .carousel-track::-webkit-scrollbar{ height:6px; }
+  .carousel-track::-webkit-scrollbar-thumb{ background:var(--line); }
+  .slide{
+    flex:0 0 240px; height:300px; scroll-snap-align:start;
+    background:var(--bg-deep); border:1px solid var(--line); border-top:4px solid var(--blue); padding:22px 20px;
+    display:flex; flex-direction:column; justify-content:space-between; position:relative;
+  }
+  .slide:nth-child(2){ border-top-color:var(--teal); }
+  .slide:nth-child(3){ border-top-color:var(--gold); }
+  .slide:nth-child(4){ border-top-color:var(--terracotta); }
+  .slide:nth-child(5){ border-top-color:var(--purple); }
+  .slide:nth-child(6){ border-top-color:var(--coral); }
+  .slide .slide-no{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; color:var(--teal); }
+  .slide .slide-big{ font-family:'Montserrat',sans-serif; font-size:1.7rem; color:var(--terracotta); line-height:1.1; font-weight:800;}
+  .slide .slide-txt{ font-size:0.88rem; color:var(--text-dim); font-family:'Helvetica Neue',Arial,sans-serif; }
+  .slide.cover{ background:linear-gradient(155deg, #141a45, #080a22); }
+  .slide.cover .slide-big{ font-size:1.4rem; color:var(--text); }
+
+  /* ---------- REFLEXION ---------- */
+  .reflexion h3{ font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.05rem; color:var(--mauve); margin:30px 0 10px; }
+  .reflexion h3:first-child{ margin-top:0; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:50px 0 70px; text-align:center; }
+  footer .wrap{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+  footer .fbrand{ font-family:'Montserrat',sans-serif; font-weight:800; color:var(--text); letter-spacing:0.02em; }
+  footer .fmeta{ font-family:'Helvetica Neue',Arial,sans-serif; font-size:11.5px; color:var(--text-dim); }
+
+  .pull-tag{ display:inline-block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; color:var(--bg-deep); background:var(--teal); padding:2px 8px; margin-bottom:14px; text-transform:uppercase; letter-spacing:0.05em;}
+</style>
+</head>
+<body>
+
+<div class="blueprint" style="height:680px;"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Proyecto <span>Crónica</span> · El Maule</div>
+    <ul class="navlinks">
+      <li><a href="#metodologia">Metodología</a></li>
+      <li><a href="#reportaje">Reportaje</a></li>
+      <li><a href="#datos">Gráfico</a></li>
+      <li><a href="#infografia">Infografía</a></li>
+      <li><a href="#redes">Redes</a></li>
+      <li><a href="#reflexion">Reflexión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Periodismo de Datos y Precisión · Investigación regional</div>
+    <h1 class="title">¿Cuánto gasta el <em>gobierno</em> en arriendos en el Maule?</h1>
+    <p class="subdek">Una investigación basada en solicitudes de Transparencia Activa que rastrea más de mil millones de pesos anuales que el Estado destina a arrendar oficinas a privados en la región — mientras se discute la austeridad fiscal.</p>
+    <div class="byline">
+      <div>Reportaje<strong>José Navarro &amp; Maximiliano Soto</strong></div>
+      <div>Asignatura<strong>Periodismo de Datos y Precisión</strong></div>
+      <div>Docente<strong>Patricio López</strong></div>
+      <div>Fecha<strong>30 de Junio, 2026</strong></div>
+    </div>
+
+    <div class="hero-figure">
+      <div class="hero-stat">
+        <div class="num">$1.253.111.115</div>
+        <div class="lbl">Gasto anual / 72 servicios públicos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">13.883</div>
+        <div class="lbl">Canastas básicas equivalentes</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">628</div>
+        <div class="lbl">Familias maulinas / año solo en GORE</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SECCIÓN 1: METODOLOGÍA ============ -->
+<section id="metodologia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>Metodología de la investigación</h2>
+    </div>
+
+    <p class="lede">El dilema del gasto fiscal no se mide solo en cuánto se gasta, sino en cómo. Mientras el discurso oficial de "austeridad" domina la conversación pública, el arriendo de oficinas gubernamentales opera como un gasto fantasma: una fuga de capital mensual que casi nunca está sometida a escrutinio diario.</p>
+
+    <div class="method-grid">
+      <div class="mcard">
+        <span class="tag">Pregunta de investigación</span>
+        <h3>¿Cuánto gasta el Estado en arriendos de oficinas gubernamentales en la Región del Maule?</h3>
+        <p>Y, a partir de esa cifra: ¿la narrativa de austeridad del gobierno se sostiene frente al gasto estructural en bienes raíces privados?</p>
+      </div>
+      <div class="mcard">
+        <span class="tag">Hipótesis</span>
+        <p>El Estado mantiene un gasto sostenido y creciente en arriendo de inmuebles privados para fines administrativos, una partida que rara vez se discute públicamente y que contradice el discurso de contención del gasto fiscal — incluyendo a organismos con mandato de asistencia social directa.</p>
+      </div>
+      <div class="mcard">
+        <span class="tag">Esquema de demostración</span>
+        <p>1) Solicitar datos de arriendo vía Ley N.º 20.285 a cada servicio con presencia regional. 2) Unificar formatos heterogéneos en una base de datos propia. 3) Cruzar el gasto con el valor de la Canasta Básica de Alimentos (CBA) para traducir cifras abstractas en impacto social comprensible. 4) Visualizar y narrar los hallazgos.</p>
+      </div>
+      <div class="mcard">
+        <span class="tag">Big data, pluralismo y responsabilidad</span>
+        <p>La base de datos propia —pequeña en volumen pero estructurada con rigor de "datos grandes"— permite cruces que ninguna fuente entrega por separado. Publicar el proceso completo de recolección y limpieza, no solo el resultado, es un ejercicio de pluralismo informativo: cualquier medio o ciudadano puede auditar, replicar o disputar la cifra.</p>
+      </div>
+    </div>
+
+    <div class="data-link-box">
+      <span class="tag">Transparencia de datos</span>
+      <p style="margin-top:10px; margin-bottom:0;">La base de datos final —con el detalle de arriendo anual en UF y CLP, gasto en mantenimiento por servicio, y el link al contrato o solicitud de Transparencia que respalda cada cifra— está disponible para su revisión pública. Cada fila documenta la fuente exacta usada para la limpieza y verificación.</p>
+      <a class="btn" href="#fuentes">→ Ver base de datos y fuentes completas</a>
+    </div>
+
+    <h3 id="fuentes" style="margin-top:48px; font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.2rem; color:var(--text);">Fuentes de información (selección crítica)</h3>
+    <ul class="sources">
+      <li>
+        <span class="src-name">SAG · Maule</span>
+        <span class="src-note">Solicitud de Transparencia, planilla de contrato de arriendo regional.</span>
+        <span class="src-link"><a href="https://drive.google.com/drive/folders/14_B8PdKPcBQrR9BXYlsiezTgUkWulkhe" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">FONASA · Maule</span>
+        <span class="src-note">Planilla de respuesta a solicitud de Transparencia Activa.</span>
+        <span class="src-link"><a href="https://docs.google.com/spreadsheets/d/1tkxYetKNgrdk_6-EZZCWhFbOLJvEYLL4" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">JUNJI · Maule</span>
+        <span class="src-note">Planilla de contrato de arriendo entregada vía Ley N.º 20.285.</span>
+        <span class="src-link"><a href="https://docs.google.com/spreadsheets/d/1th6Y1I072OKuXGZlo42zd0WHK0NbgDyE" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">Ministerio Público / D. Penal</span>
+        <span class="src-note">Portal de Transparencia del Estado, directorio de organismos regulados.</span>
+        <span class="src-link"><a href="https://www.portaltransparencia.cl/PortalPdT/directorio-de-organismos-regulados/?org=AK005" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">SENAMA · Maule</span>
+        <span class="src-note">Planilla con desglose de arriendo y mantenimiento.</span>
+        <span class="src-link"><a href="https://docs.google.com/spreadsheets/d/1kf7x2jMWexF3XOrOp0OJ37zmxAD4lhmx" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">SERNAMEG</span>
+        <span class="src-note">Fuente incompleta: el documento disponible corresponde a Rancagua, no a Maule. Se mantiene marcada como dato no verificado.</span>
+        <span class="src-link"><a href="https://transparencia.sernam.cl/docs/2021/04/17_00008_20210429_181618.pdf" target="_blank">ver fuente ↗</a></span>
+      </li>
+      <li>
+        <span class="src-name">Contexto país</span>
+        <span class="src-note">BioBioChile (2026), detalle del recorte presupuestario de gobierno; Emol (2026), resultados Casen 2024 sobre pobreza regional.</span>
+        <span class="src-link"><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/05/15/revelan-detalle-del-recorte-de-kast-ajuste-supera-los-us-1-400-millones-y-salud-es-el-mas-afectado.shtml" target="_blank">BioBío ↗</a></span>
+      </li>
+    </ul>
+    <p style="font-size:0.85rem; color:var(--text-dim); margin-top:6px;">* Listado abreviado. La base de datos completa documenta el link de origen para las 38 instituciones consultadas.</p>
+  </div>
+</section>
+
+<!-- ============ SECCIÓN 2: REPORTAJE ============ -->
+<section id="reportaje" class="cronica">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>El gasto fantasma del Maule</h2>
+    </div>
+
+    <p>Recorrer el Maule es recorrer una región que se despliega ante quienes tienen una vida por y para la zona: valles, costas a pies del Pacífico, una comunidad que conoce las durezas del invierno y la contundencia del verano. Es la gente del Maule, una estructura humana que se levanta temprano para tomar los autobuses rurales rumbo a las ciudades, con la esperanza de obtener su sustento diario.</p>
+
+    <p>Cuando ese grupo de trabajadores avanza por el pavimento del centro de Talca, Curicó o Linares, la imagen del campo choca de frente con la realidad de la administración citadina. Detrás de los logos institucionales y las oficinas de fachada moderna, se esconden números que pocos maulinos imaginan: el terreno donde trabajan los funcionarios no es del Estado. Son inmuebles arrendados a privados.</p>
+
+    <blockquote>"El estado desembolsa más de 1.200 millones de pesos anuales solo considerando una veintena de instituciones públicas de la región."</blockquote>
+
+    <p>Ese dinero —ajeno al bolsillo promedio de un maulino— proviene, en última instancia, de los propios maulinos. Y pesa más en una región que las estadísticas nacionales sitúan entre las más pobres del país. Es aquí donde aparece la contradicción: el mismo Gobierno Regional (GORE), encargado de planificar y enfrentar las emergencias del territorio, lidera el ranking de gasto en arriendo, con un promedio anual cercano a los 226 millones de pesos — casi 19 millones de pesos al mes solo para mantener una sede en Talca.</p>
+
+    <div class="col-2">
+      <div>
+        <p><strong style="color:var(--text);">JUNJI</strong> se suma con un gasto aproximado de 154 millones de pesos al año. Cabe preguntarse cuántos jardines infantiles podrían operar con ese capital si no se destinara, mes a mes, a un tercero privado.</p>
+      </div>
+      <div>
+        <p>El <strong style="color:var(--text);">SAG</strong> y <strong style="color:var(--text);">INDAP</strong> —creados para resguardar la vocación rural de la región— destinan entre 80 y 110 millones anuales cada uno solo para alojar funcionarios en el centro de la ciudad.</p>
+      </div>
+    </div>
+
+    <p>La brecha es elocuente: mientras el GORE supera los 220 millones de pesos anuales, el Instituto Nacional de la Juventud (INJUV) y el Ministerio del Trabajo apenas superan los 10 millones. Cada cifra fue verificada con el documento o planilla oficial entregado vía Portal de Transparencia, cumpliendo la Ley N.º 20.285, y el análisis se concentró exclusivamente en el costo financiero institucional, evitando el tratamiento de datos personales.</p>
+
+    <p>Traducido a Canasta Básica de Alimentos —$90.261 por persona, $361.044 para una familia de cuatro—, el gasto conjunto de los 20 servicios analizados equivale a 13.883 canastas básicas individuales al año. Solo el GORE, con sus 226 millones, podría financiar la alimentación de 628 familias maulinas durante un año completo. FOSIS e INDAP, ambos con foco en vulnerabilidad social, gastan en arriendo lo mismo que alimentar a 441 familias vulnerables durante doce meses. Y si se proyecta ese capital al subsidio habitacional DS49 (1.300 UF), alcanzaría para construir 24 viviendas definitivas al año en la región.</p>
+
+    <p>La evidencia es clara: es urgente reconsiderar la política de bienes nacionales a escala regional. Pasar de un Estado que funciona como mero inquilino a uno que planifica soluciones permanentes —comprar propiedades propias o levantar un barrio cívico regional— dejaría de financiar, mes a mes, la ilusión de una burocracia que no construye patrimonio público. Hasta que ese gasto fijo no se aborde, cualquier discurso de "ajustarse el cinturón" seguirá siendo, para los datos y para los habitantes del Maule, un eslogan sin fundamento.</p>
+  </div>
+</section>
+
+<!-- ============ GRAFICO ============ -->
+<section id="datos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02.1</span>
+      <h2>El ranking del gasto</h2>
+    </div>
+    <p>Gasto anual promedio en arriendo por servicio público en la Región del Maule. Elaboración propia a partir de la base de datos consolidada de Transparencia Activa.</p>
+
+    <div class="chart-wrap">
+      <div class="chart-title">
+        <strong>Gasto anual en promedio de servicios estatales (CLP)</strong>
+        Ordenado de mayor a menor — Maule, 2025
+      </div>
+
+      <div id="chart"></div>
+
+      <div class="chart-foot">Fuente: elaboración propia en base a recopilación de datos de Transparencia Activa y solicitudes vía Ley N.º 20.285 (2026).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFOGRAFIA ============ -->
+<section id="infografia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02.2</span>
+      <h2>Infografía: la torre del gasto</h2>
+    </div>
+    <p>Pieza desarrollada en la asignatura de Narración Gráfica como complemento visual al reportaje, sintetizando el hallazgo central en un solo vistazo.</p>
+    <figure class="infografia-frame">
+      <img src="infografia-arriendos-maule.jpeg" alt="Infografía: ¿Cuánto gasta el gobierno en arriendos en el Maule?">
+    </figure>
+    <figcaption>Infografía — "¿Cuánto gasta el gobierno en arriendos en el Maule?" · Fuente: datos recopilados de Transparencia.</figcaption>
+  </div>
+</section>
+
+<!-- ============ REDES ============ -->
+<section id="redes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02.3</span>
+      <h2>Carrusel para redes sociales</h2>
+    </div>
+    <p class="carousel-intro">Versión educativa y resumida del hallazgo, pensada para Instagram. Desliza para revisar las seis tarjetas.</p>
+
+    <div class="carousel-track">
+      <div class="slide cover">
+        <span class="slide-no">01 / 06</span>
+        <div class="slide-big">¿Cuánto gasta el gobierno en arriendos en el Maule?</div>
+        <div class="slide-txt">Una investigación de datos abiertos · desliza →</div>
+      </div>
+      <div class="slide">
+        <span class="slide-no">02 / 06</span>
+        <div class="slide-big">$1.253 millones</div>
+        <div class="slide-txt">Es lo que gastan al año solo 20 servicios públicos en arrendar oficinas en el Maule.</div>
+      </div>
+      <div class="slide">
+        <span class="slide-no">03 / 06</span>
+        <div class="slide-big">13.883 canastas</div>
+        <div class="slide-txt">Ese mismo dinero financiaría 13.883 canastas básicas individuales al año.</div>
+      </div>
+      <div class="slide">
+        <span class="slide-no">04 / 06</span>
+        <div class="slide-big">El GORE lidera</div>
+        <div class="slide-txt">El propio Gobierno Regional, encargado de la emergencia territorial, es quien más gasta: $226 millones al año.</div>
+      </div>
+      <div class="slide">
+        <span class="slide-no">05 / 06</span>
+        <div class="slide-big">628 familias</div>
+        <div class="slide-txt">Lo que gasta el GORE en arriendo alimentaría a 628 familias maulinas durante un año completo.</div>
+      </div>
+      <div class="slide">
+        <span class="slide-no">06 / 06</span>
+        <div class="slide-big">¿Y la austeridad?</div>
+        <div class="slide-txt">Mientras se recortan programas sociales, el Estado sigue pagando arriendo a privados. Lee el reportaje completo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFLEXION ============ -->
+<section id="reflexion">
+  <div class="wrap reflexion">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>Reflexión crítica y responsabilidad social</h2>
+    </div>
+    <span class="pull-tag">Columna del equipo · 500 palabras</span>
+
+    <h3>Pluralismo e interés público</h3>
+    <p>Esta investigación aporta al pluralismo informativo de la Región del Maule al introducir una variable casi ausente en la cobertura local: el costo estructural —y silencioso— de la administración pública regional. La prensa regional suele cubrir el gasto público desde el ángulo de la obra concreta o el escándalo puntual, pero rara vez desde el flujo constante y acumulativo del arriendo. Al construir una base de datos propia a partir de solicitudes de Transparencia, el equipo no solo entrega una cifra, sino un método replicable: cualquier medio local, junta de vecinos u organización social puede auditar, ampliar o disputar los datos publicados. Eso es, en esencia, pluralismo aplicado al servicio del interés público —no la repetición de un comunicado oficial, sino la generación de una fuente primaria propia y verificable.</p>
+
+    <h3>Dilemas éticos y de responsabilidad social</h3>
+    <p>El principal dilema fue de exactitud antes que de privacidad: como el análisis se concentró en el gasto institucional —y no en datos personales de funcionarios ni de la ciudadanía—, el riesgo mayor no fue ético sino metodológico. Las respuestas a las solicitudes de Transparencia llegaron en formatos heterogéneos —PDF escaneados, planillas sueltas, decretos exentos—, lo que obligó a un proceso manual de tabulación con margen de error. Frente a eso, el equipo optó por dejar explícitamente marcados los datos incompletos o dudosos —como el caso de SERNAMEG, cuyo documento correspondía a Rancagua y no al Maule— en vez de omitirlos o estimarlos. Publicar la incertidumbre es, en sí mismo, un acto de responsabilidad social: evita que una cifra parcial se presente como verdad absoluta y permite que la comunidad y otros periodistas sepan exactamente dónde la investigación necesita profundizar. El segundo dilema fue narrativo: traducir cifras de arriendo a "canastas básicas" o "familias alimentadas" es una decisión editorial poderosa, que humaniza el dato pero también puede percibirse como manipulación emocional si no se sostiene en una metodología transparente y trazable hasta la fuente original.</p>
+
+    <h3>Difusión e impacto social</h3>
+    <p>El producto está pensado para circular en al menos tres capas. Primero, el reportaje web completo —con la base de datos abierta y citable— dirigido a medios regionales y organizaciones de control ciudadano, que pueden retomar la cifra con atribución. Segundo, el carrusel educativo para redes sociales, diseñado para juntas de vecinos, agrupaciones sociales y dirigentes comunitarios del Maule, que rara vez acceden a portales de Transparencia pero sí consumen contenido visual breve. Tercero, un envío directo de la investigación a las oficinas de partes de los municipios de Talca, Curicó y Linares, y a las comisiones regionales de Hacienda y Gobierno del Consejo Regional, como insumo de fiscalización formal. El impacto social se mediría en tres frentes: alcance e interacción del carrusel (guardados, compartidos y comentarios en cuentas comunitarias locales), pickup o cobertura por medios regionales que retomen la cifra consolidada, y, de manera más cualitativa, si el hallazgo es citado o discutido en instancias de participación ciudadana —cabildos, juntas de vecinos o sesiones del Consejo Regional— donde se decide el destino del presupuesto regional.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Proyecto Crónica · El Maule</div>
+    <div class="fmeta">José Navarro &amp; Maximiliano Soto — Periodismo de Datos y Precisión — Universidad Autónoma de Chile, 2026</div>
+    <div class="fmeta">Fuente de los datos: Portal de Transparencia del Estado, vía Ley N.º 20.285</div>
+  </div>
+</footer>
+
+<script>
+  const data = [
+    ["GORE", 226805388],
+    ["JUNJI", 154610001],
+    ["SAG", 110461826],
+    ["FONASA", 99700539],
+    ["INDAP", 80450657],
+    ["FOSIS Maule", 78996665],
+    ["MINEDUC", 65001750],
+    ["D. PENAL", 61827088],
+    ["REGISTRO CIVIL", 61500000],
+    ["SENAMA", 51442190],
+    ["SERCOTEC", 38732145],
+    ["SERNAMEG", 36382491],
+    ["SUB. JUSTICIA", 29130252],
+    ["SERVIU", 28197529],
+    ["SEA", 24275208],
+    ["SENAPRED", 24070494],
+    ["SISS", 23009631],
+    ["SUBDERE", 21830929],
+    ["MINTRAB", 13932143],
+    ["INJUV", 12754188]
+  ];
+  const max = Math.max(...data.map(d => d[1]));
+  const chart = document.getElementById('chart');
+  const fmt = n => '$' + n.toLocaleString('es-CL');
+  data.forEach(([name, val]) => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="name">${name}</div>
+      <div class="track"><div class="fill" style="width:0%"></div></div>
+      <div class="val">${fmt(val)}</div>
+    `;
+    chart.appendChild(row);
+    requestAnimationFrame(() => {
+      row.querySelector('.fill').style.transition = 'width 900ms ease';
+      row.querySelector('.fill').style.width = (val / max * 100) + '%';
+    });
+  });
+</script>
+
+</body>
+</html>
